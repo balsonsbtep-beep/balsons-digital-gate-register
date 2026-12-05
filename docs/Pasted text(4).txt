@@ -1,0 +1,444 @@
+# BALSONS DIGITAL GATE ENTRY & EXIT REGISTER
+# OWNER'S TECHNICAL DIRECTION & ARCHITECTURE LOCK
+## Mandatory Instructions Before Development
+
+**Project:** BALSONS Digital Gate Entry & Exit Register  
+**Development Type:** Greenfield – Complete System from Scratch  
+**Instruction Authority:** BALSONS Project Owner  
+**Status:** Mandatory architecture and governance direction
+
+These instructions establish three non-negotiable architectural decisions for the new BALSONS Digital Gate Entry & Exit Register.
+
+The developer must incorporate these requirements into the architecture, database, backend, frontend, security model, Git repository and final deployment documentation.
+
+Do not reinterpret, weaken or bypass these decisions.
+
+---
+
+# 1. DECISION ONE – COMPLETELY FRESH SYSTEM AND FRESH DATABASE
+
+## 1.1 Greenfield Development
+
+Build the new BALSONS Gate Entry & Exit Register entirely from scratch.
+
+The new application must have:
+
+- New project structure.
+- New frontend.
+- New backend.
+- New database architecture.
+- New database initialization scripts.
+- New authentication implementation.
+- New API architecture.
+- New photograph storage structure.
+- New testing environment.
+- New documentation.
+
+The old Gate Entry Portal must not be used as the foundation of the new application.
+
+Existing source code may be inspected for reference and lessons only.
+
+## 1.2 Existing Database Protection
+
+All existing production databases are READ-ONLY and IMMUTABLE.
+
+Strictly prohibited:
+
+- Editing existing records.
+- Deleting records.
+- Overwriting records.
+- Changing existing database schemas.
+- Running tests against production databases.
+- Migrating old records.
+- Reusing old database tables or sheets as the new production database.
+
+Do not connect the new application to existing production databases.
+
+## 1.3 New Database Requirement
+
+Create a completely independent database for the new application.
+
+The new production database must initially contain:
+
+- Zero historical transactions.
+- Zero old operational records.
+- Zero dummy records.
+- Zero sample transactions.
+- Zero demonstration data.
+- Zero test records.
+
+However, the database must be fully initialized with all approved structures.
+
+Prepare:
+
+- Database sheets/tables.
+- Exact headers.
+- Unique identifiers.
+- Required relationships.
+- Master configuration structures.
+- User-management structures.
+- Audit structures.
+- Photograph metadata structures.
+- System settings.
+- Schema versioning.
+- Backup structures.
+
+Only approved essential master configuration and initial administrator setup may be seeded.
+
+All testing must use a separate isolated test database containing clearly identified synthetic test data.
+
+## 1.4 Fresh Database Approval
+
+Before creating production database resources, submit:
+
+1. Complete database schema.
+2. Sheet/table structure.
+3. Field dictionary.
+4. Initialization script.
+5. Master-data plan.
+6. Security design.
+7. Backup and restore plan.
+8. Validation report.
+
+Production database creation requires separate written approval from the owner.
+
+---
+
+# 2. DECISION TWO – EXACTLY THREE APPLICATION ROLES
+
+The new application must use exactly three roles.
+
+Do not create additional roles without written owner approval.
+
+## 2.1 ROLE 1 – GATE OPERATOR
+
+The Gate Operator is responsible for routine entry and exit recording.
+
+Permissions:
+
+- Sign in.
+- Create new gate entries.
+- Select the relevant entry category.
+- Enter transaction details.
+- Capture photographs.
+- Upload photographs.
+- Record entry.
+- Search records required for exit processing.
+- Record exit.
+- View relevant transaction status.
+
+Restrictions:
+
+- Cannot manage users.
+- Cannot modify master settings.
+- Cannot silently edit historical records.
+- Cannot delete historical records.
+- Cannot access unrestricted administration functions.
+
+## 2.2 ROLE 2 – GATE SUPERVISOR
+
+The Gate Supervisor is responsible for operational supervision and record accuracy.
+
+Permissions:
+
+- View applicable Gate Entry records.
+- Search and filter records.
+- Review photographs.
+- Review currently-inside records.
+- Identify pending exits.
+- Correct records through a controlled correction mechanism.
+- Generate operational reports.
+- Review correction history.
+- Review relevant audit records.
+
+Every correction must preserve the original value and record:
+
+- Previous value.
+- New value.
+- Correction reason.
+- User identity.
+- Timestamp.
+- Transaction reference.
+
+Silent modification and deletion of historical records are prohibited.
+
+## 2.3 ROLE 3 – BALSONS ADMINISTRATOR
+
+The BALSONS Administrator is responsible for application administration.
+
+Permissions:
+
+- Create users.
+- Activate/deactivate users.
+- Manage user accounts.
+- Assign one of the three approved roles.
+- Manage master settings.
+- Manage gate names and operational configurations.
+- Manage approved category settings.
+- Access all reports.
+- Review audit history.
+- Manage application configuration.
+- Review backup and application health.
+
+The Administrator must not be able to silently erase historical transactions or bypass audit controls.
+
+## 2.4 Backend Enforcement – Mandatory
+
+Role restrictions must be implemented and enforced on the backend.
+
+Frontend visibility controls alone are insufficient.
+
+Every protected API operation must independently verify:
+
+- Authenticated user.
+- Active account status.
+- Valid session.
+- Assigned role.
+- Requested operation permission.
+- Data ownership or applicable record scope.
+
+Direct API calls must not allow a user to bypass the permissions of their assigned role.
+
+## 2.5 Role Consistency
+
+The same three-role model must be used consistently in:
+
+- Database design.
+- User management.
+- Backend authorization.
+- Frontend navigation.
+- API documentation.
+- Audit logs.
+- Testing.
+- Administrator documentation.
+- User manuals.
+
+Do not introduce additional roles such as Management, HR Manager, Safety Manager, Store Manager or Contractor Manager.
+
+---
+
+# 3. DECISION THREE – GIT AS MANDATORY SOURCE CONTROL
+
+## 3.1 Private Git Repository
+
+Create a completely new private GitHub repository for the greenfield application.
+
+Suggested repository name:
+
+`balsons-digital-gate-register`
+
+Git must be the authoritative source-control system for the project.
+
+All application source code must be maintained in Git.
+
+## 3.2 Mandatory Version-Controlled Components
+
+Include:
+
+- Frontend HTML.
+- CSS.
+- JavaScript.
+- Backend Apps Script source.
+- Database initialization scripts.
+- API contracts.
+- Configuration templates.
+- Automated tests.
+- Security tests.
+- Build scripts.
+- Deployment scripts.
+- Documentation.
+- Release records.
+- Rollback documentation.
+
+Do not maintain critical application code only in a local computer, Google Drive or Apps Script editor without corresponding version-controlled source.
+
+## 3.3 Branch Governance
+
+Use a controlled branch structure:
+
+- `main` – approved stable releases.
+- `development` – integration branch.
+- `feature/*` – isolated development work.
+- `hotfix/*` – approved urgent corrections.
+
+Mandatory rules:
+
+- No direct unreviewed changes to main.
+- Use pull requests.
+- Run automated tests before merging.
+- Record meaningful commit messages.
+- Tag approved releases.
+- Preserve release history.
+- Maintain rollback references.
+- Keep the working tree clean before releases.
+
+## 3.4 Git Security
+
+Never commit:
+
+- Passwords.
+- Authentication tokens.
+- API keys.
+- Private keys.
+- Production database IDs.
+- Production Drive identifiers.
+- Sensitive personal data.
+- Real employee records.
+- Client confidential information.
+
+Use secure configuration and environment-specific secrets.
+
+Scan the repository for accidental credential exposure.
+
+## 3.5 Frontend Hosting – Select Only After Validation
+
+Git is mandatory for source control.
+
+However, Git repository hosting and application hosting are separate technical responsibilities.
+
+Do not assume that GitHub automatically provides the complete runtime environment.
+
+Evaluate Git-connected hosting options, including:
+
+- GitHub Pages.
+- Cloudflare Pages.
+- Other technically suitable Git-integrated hosting platforms.
+
+Assess:
+
+1. HTTPS support.
+2. Authentication integration.
+3. Apps Script backend connectivity.
+4. Browser security restrictions.
+5. API request compatibility.
+6. Session handling.
+7. Build and release process.
+8. Rollback capability.
+9. Environment configuration.
+10. Security and privacy.
+
+Build a working integration test using a non-production backend and test database.
+
+Submit the results and recommend the most suitable hosting platform.
+
+Do not select a platform merely because it is familiar or convenient.
+
+Do not create paid services or incur costs without owner approval.
+
+## 3.6 Backend Source Control
+
+Google Apps Script source must also be version-controlled.
+
+Use an appropriate source synchronization and deployment workflow, such as `clasp`, if compatible with the project.
+
+Requirements:
+
+- Backend source stored in Git.
+- Reproducible synchronization.
+- Documented build process.
+- Controlled deployment versions.
+- No manual-only code changes.
+- No untracked production changes.
+- Release commit traceability.
+
+Do not assume a Git commit automatically updates a live Apps Script deployment.
+
+Document and validate the actual deployment procedure.
+
+---
+
+# 4. ARCHITECTURE CONSISTENCY REQUIREMENT
+
+All three decisions must work together.
+
+The expected architecture is:
+
+**Private GitHub Repository**
+- Complete frontend and backend source.
+- Version history.
+- Review and release control.
+
+**Git-connected Frontend Hosting**
+- Validated hosting platform.
+- Secure HTTPS application delivery.
+
+**Google Apps Script Backend**
+- Authentication.
+- Role enforcement.
+- Gate entry and exit operations.
+- Photograph integration.
+- Reporting.
+- Audit logging.
+
+**Fresh Google Sheets Database**
+- Independent database.
+- Fully initialized structure.
+- Initially empty of transactions.
+
+**Dedicated Google Drive Storage**
+- Gate photographs.
+- Supporting documents.
+- Controlled access.
+
+Do not connect this architecture to the old Gate Entry production database.
+
+---
+
+# 5. MANDATORY TECHNICAL VALIDATION
+
+Before declaring the architecture complete, demonstrate:
+
+1. New application runs independently of the old portal.
+2. New database initializes successfully in an isolated environment.
+3. Database contains no migrated operational records.
+4. All three roles authenticate correctly.
+5. Backend enforces the role permissions.
+6. Unauthorized API requests are rejected.
+7. Git contains the complete source code.
+8. Backend source can be reproduced from Git.
+9. Frontend hosting integration works with a test backend.
+10. Photographs can be uploaded and retrieved with authorized access.
+11. No secrets are exposed in Git.
+12. The documented release and rollback procedures work.
+
+Provide actual test evidence.
+
+Do not claim success based only on code inspection.
+
+---
+
+# 6. REQUIRED DEVELOPER ACKNOWLEDGEMENT
+
+Before implementation, submit a written acknowledgement confirming:
+
+- The project is greenfield.
+- The old production database will remain untouched.
+- The new production database will start empty.
+- Exactly three application roles will exist.
+- All role permissions will be enforced server-side.
+- Git will be the authoritative source-control platform.
+- Frontend hosting will be selected after integration testing.
+- Backend source will be version-controlled.
+- All testing will use isolated test resources.
+- Production database creation requires owner approval.
+- Production deployment requires separate owner approval.
+
+List any technical conflicts or limitations before proceeding.
+
+Do not silently substitute a different architecture.
+
+---
+
+# 7. FINAL OWNER DIRECTION
+
+These three decisions are mandatory project requirements.
+
+They must be incorporated into the complete BALSONS Digital Gate Entry & Exit Register.
+
+The developer may proceed with architecture, implementation and isolated testing once the project mandate is authorized.
+
+No production database creation, production activation or production deployment is authorized by this instruction.
+
+**Build a completely fresh system. Keep exactly three roles. Maintain all source code in private Git. Validate the hosting architecture before selecting it.**
+
+**No shortcuts. No historical data migration. No additional roles. No untracked code. No unauthorized production changes.**

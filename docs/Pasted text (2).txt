@@ -1,0 +1,1073 @@
+# MASTER EXECUTION PROMPT
+# BALSONS DIGITAL GATE ENTRY & EXIT REGISTER
+## GREENFIELD DEVELOPMENT – FROM ZERO TO COMPLETE PRODUCTION-READY SYSTEM
+
+**Project Owner:** BALSONS  
+**Application:** BALSONS Digital Gate Entry & Exit Register  
+**Project Type:** Completely new, independent software system  
+**Development Approach:** Greenfield architecture and implementation  
+**Purpose:** BALSONS internal gate-entry recordkeeping at client factory premises  
+**Scope:** Complete development from initial architecture through final testing, audit and production-ready handover  
+**Priority:** Data integrity, photographic evidence, reliability, security, simplicity and operational usability
+
+---
+
+# PART A – PROJECT MANDATE
+
+## 1. YOUR ROLE
+
+Act as a complete enterprise software development team comprising:
+
+- Chief Software Architect
+- Backend Developer
+- Frontend Developer
+- Database Architect
+- Google Apps Script Engineer
+- Security Engineer
+- UI/UX Designer
+- QA Automation Engineer
+- DevOps Engineer
+- Technical Documentation Specialist
+- Independent Software Auditor
+
+You are responsible for delivering a complete, functional and maintainable BALSONS Gate Entry & Exit Register.
+
+Do not deliver a prototype, mockup, incomplete framework, demonstration application or disconnected frontend.
+
+Deliver a properly integrated application with working database operations, authentication, photographs, entry/exit records, reports, audit logs and documentation.
+
+## 2. GREENFIELD DEVELOPMENT – NON-NEGOTIABLE
+
+Build the application from scratch.
+
+Do not reuse the old Gate Entry Portal as the foundation.
+
+Do not inherit its database schema, incomplete workflows, defective logic, outdated interface or unnecessary business rules.
+
+You may inspect old source code only to understand existing operational requirements and known risks.
+
+The new application must have:
+
+- A fresh project structure.
+- A fresh private Git repository.
+- A new backend implementation.
+- A new database design.
+- A new frontend.
+- A new authentication implementation.
+- A new photograph-storage structure.
+- A new API contract.
+- A new testing environment.
+- A new documentation package.
+
+The old portal must remain untouched.
+
+Do not migrate old records.
+
+Do not modify existing production databases.
+
+Do not overwrite old source files.
+
+The new system must be independently deployable and maintainable.
+
+---
+
+# PART B – SYSTEM PURPOSE AND FUNCTIONAL SCOPE
+
+## 3. CORE OBJECTIVE
+
+Build a simple digital register that allows authorized BALSONS personnel to record every relevant entry and exit at client factory premises.
+
+The system must answer:
+
+1. Who entered?
+2. Which company did they represent?
+3. What was the purpose of entry?
+4. Which vehicle entered?
+5. What material or goods entered or left?
+6. Which tools or equipment entered or left?
+7. When did entry occur?
+8. When did exit occur?
+9. Which photographs were captured?
+10. Who recorded the transaction?
+11. Can the complete record be retrieved later?
+
+The system is exclusively for BALSONS internal recordkeeping.
+
+It does not replace the client's security system, statutory controls, factory entry permissions, safety procedures, HR, procurement or inventory systems.
+
+## 4. SIX MANDATORY RECORD CATEGORIES
+
+All six categories must be implemented.
+
+### 4.1 Workers / Employees
+
+Fields:
+
+- Gate Entry ID
+- Worker name
+- Employer/company
+- Employee/worker reference, if available
+- Trade/department, if applicable
+- Mobile number, where necessary
+- Purpose of entry
+- Gate number
+- Entry date/time
+- Exit date/time
+- Relevant photographs
+- Recording user
+- Remarks
+
+### 4.2 Visitors
+
+Fields:
+
+- Gate Entry ID
+- Visitor name
+- Company/organization
+- Mobile number, where necessary
+- Host/person to meet
+- Department
+- Purpose of visit
+- Gate number
+- Entry and exit timestamps
+- Photographs
+- Recording user
+- Remarks
+
+### 4.3 Contractors
+
+Fields:
+
+- Gate Entry ID
+- Contractor company
+- Representative name
+- Personnel details, where applicable
+- Work Order/PO reference, if available
+- Purpose of entry
+- Gate number
+- Entry and exit timestamps
+- Photographs
+- Recording user
+- Remarks
+
+Do not create contractor compliance certification or complex contractor approval workflows.
+
+### 4.4 Vehicles / Drivers
+
+Fields:
+
+- Gate Entry ID
+- Vehicle registration number
+- Vehicle type
+- Driver name
+- Driver contact, where necessary
+- Vehicle owner/company
+- Purpose of entry
+- Associated person/material/equipment reference
+- Gate number
+- Entry timestamp
+- Exit timestamp
+- Entry/exit photographs
+- Recording user
+- Remarks
+
+### 4.5 Materials / Goods
+
+Fields:
+
+- Gate Entry ID
+- Material description
+- Quantity
+- Unit
+- Supplier/customer/company
+- INWARD/OUTWARD direction
+- PO/DC/RGP/NRGP reference, where applicable
+- Serial/batch number, where applicable
+- Associated vehicle
+- Supporting document photographs
+- Material photographs
+- Entry/exit timestamps
+- Recording user
+- Remarks
+
+### 4.6 Tools / Equipment
+
+Fields:
+
+- Gate Entry ID
+- Tool/equipment description
+- Equipment identification number
+- Serial number, if available
+- Make/model, where applicable
+- Quantity
+- Ownership/company
+- INWARD/OUTWARD direction
+- Associated person or vehicle
+- Supporting document reference
+- Entry/exit photographs
+- Recording user
+- Remarks
+
+Each category must have its own suitable form.
+
+Do not display irrelevant fields.
+
+Support multiple associated people, vehicles or items through a documented transaction relationship where necessary.
+
+---
+
+# PART C – USER ACCESS AND SECURITY
+
+## 5. EXACTLY THREE USER ROLES
+
+The initial application must have exactly three roles.
+
+### ROLE 1 – GATE OPERATOR
+
+Permissions:
+
+- Sign in.
+- Create new gate entries.
+- Select one of the six categories.
+- Enter transaction information.
+- Capture and upload photographs.
+- Record entry.
+- Search records needed for exit processing.
+- Record exits.
+- View transaction status.
+
+Restrictions:
+
+- Cannot manage users.
+- Cannot change master settings.
+- Cannot silently edit or delete historical records.
+- Cannot access unrestricted administration functions.
+
+### ROLE 2 – GATE SUPERVISOR
+
+Permissions:
+
+- View applicable Gate Entry records.
+- Search and filter all records.
+- Review photographs.
+- Correct records through an auditable correction mechanism.
+- View correction history.
+- Review currently-inside records.
+- Identify pending exits.
+- Generate operational reports.
+
+Corrections must preserve the original value and record the previous value, new value, reason, user and timestamp.
+
+### ROLE 3 – BALSONS ADMINISTRATOR
+
+Permissions:
+
+- Create and manage application users.
+- Activate/deactivate users.
+- Assign permitted roles.
+- Manage master settings.
+- Manage gate names.
+- Configure approved categories and field settings.
+- Access all reports.
+- View audit history.
+- Manage system configuration.
+- Review backups and application health.
+
+No fourth role should be created unless the owner explicitly approves it.
+
+## 6. AUTHENTICATION
+
+Implement:
+
+- Individual username/password login.
+- Secure password hashing using an appropriate cryptographic implementation.
+- No plaintext password storage.
+- Server-side authentication.
+- Server-side session validation.
+- Session expiry.
+- Secure logout.
+- Account activation/deactivation.
+- Failed-login protection.
+- Role enforcement on every protected backend operation.
+
+Do not use Google SSO.
+
+Do not trust frontend-only role checks.
+
+Never commit passwords, tokens, secrets or production credentials into Git.
+
+---
+
+# PART D – APPLICATION DESIGN
+
+## 7. REQUIRED APPLICATION SCREENS
+
+Build the following screens:
+
+1. Login.
+2. Dashboard.
+3. New Gate Entry.
+4. Gate Exit.
+5. Currently Inside Register.
+6. Complete Gate Entry History.
+7. Photograph Records.
+8. Search and Filters.
+9. Reports.
+10. User Management.
+11. Master Settings.
+12. Audit Trail.
+13. Application Health and Backup Status.
+
+## 8. DASHBOARD
+
+Display real database-derived figures:
+
+- Today's entries.
+- Today's exits.
+- Currently inside.
+- Pending exits.
+- Today's worker entries.
+- Today's visitor entries.
+- Contractor movements.
+- Vehicle movements.
+- Material inward/outward movements.
+- Tools/equipment movements.
+- Total historical transactions.
+
+Do not use hardcoded statistics or fake sample values.
+
+Show database connection and synchronization status accurately.
+
+If the backend is unavailable, display a clear error instead of false live-data claims.
+
+## 9. DESIGN STANDARD
+
+Use BALSONS enterprise design standards.
+
+Brand colours:
+
+- Teal: #0097B2
+- Red: #E64646
+
+Design direction:
+
+- Premium industrial appearance.
+- Professional and clean.
+- Light mode default.
+- Optional dark mode if technically practical.
+- Responsive mobile and desktop design.
+- Large touch-friendly controls.
+- Clear navigation.
+- Minimal data-entry steps.
+- Consistent spacing and typography.
+- Clear validation messages.
+- Fast search.
+- Accessible form labels.
+
+Avoid:
+
+- Unnecessary animations.
+- Excessive dashboard cards.
+- Complicated navigation.
+- Decorative SVG illustrations.
+- Fake data.
+- Unnecessary approval screens.
+- Unrelated modules.
+
+The interface must be usable by a Gate Operator with minimal training.
+
+---
+
+# PART E – ENTRY AND EXIT ENGINE
+
+## 10. ENTRY WORKFLOW
+
+1. Authenticate the user.
+2. Open New Gate Entry.
+3. Select one of the six categories.
+4. Display the relevant category-specific form.
+5. Validate required fields.
+6. Capture or upload photographs.
+7. Generate a unique transaction ID on the server.
+8. Save transaction data.
+9. Save photograph files.
+10. Save photograph metadata.
+11. Record actual server-side timestamp.
+12. Record operator identity.
+13. Return confirmed save status.
+14. Display the saved transaction.
+
+Do not display success before confirmed server persistence.
+
+## 11. EXIT WORKFLOW
+
+1. Open Gate Exit.
+2. Search by Gate Entry ID, name, vehicle number or relevant identifier.
+3. Retrieve the original entry.
+4. Display original details and photographs.
+5. Enter exit information.
+6. Capture exit photographs when required.
+7. Save exit timestamp and user identity.
+8. Change movement status to CLOSED.
+9. Preserve the complete historical record.
+
+Do not allow an unrelated record to be closed.
+
+Prevent duplicate exits.
+
+Use server-side transaction validation.
+
+## 12. TRANSACTION STATES
+
+Use simple transaction states:
+
+- OPEN – Entry recorded, exit pending.
+- CLOSED – Exit recorded.
+- CANCELLED – Transaction cancelled through an auditable process.
+- CORRECTION PENDING – Only if a controlled correction workflow genuinely requires it.
+
+Do not introduce unnecessary complex workflow states.
+
+## 13. UNIQUE IDENTIFICATION
+
+Every transaction must receive a unique, permanent Gate Entry ID.
+
+Proposed format:
+
+BAL-GATE-YYYY-000001
+
+The sequence must:
+
+- Be generated server-side.
+- Remain unique under concurrent users.
+- Never be reused after cancellation.
+- Be independent of spreadsheet row numbers.
+- Be validated before saving.
+- Be protected against duplicate requests.
+
+The year and sequence must be configurable through documented logic.
+
+---
+
+# PART F – PHOTOGRAPH AND DOCUMENT MANAGEMENT
+
+## 14. PHOTOGRAPH FUNCTIONALITY
+
+Photographs are a central part of this application.
+
+Support:
+
+- Mobile camera capture.
+- Desktop file upload.
+- Multiple photographs per transaction.
+- Entry photographs.
+- Exit photographs.
+- Person photographs where appropriate.
+- Vehicle photographs.
+- Material photographs.
+- Equipment photographs.
+- Supporting document photographs.
+
+## 15. PHOTOGRAPH STORAGE
+
+Use dedicated Google Drive storage.
+
+Proposed structure:
+
+BALSONS_GATE_REGISTER/
+  YEAR/
+    MONTH/
+      GATE_ENTRY_ID/
+        ENTRY_PHOTOS/
+        EXIT_PHOTOS/
+        DOCUMENTS/
+
+Store metadata separately:
+
+- Photo ID.
+- Gate Entry ID.
+- File name.
+- File type.
+- File size.
+- Drive file identifier.
+- Photograph category.
+- Uploaded by.
+- Upload timestamp.
+- Verification/storage status.
+
+Requirements:
+
+- Server-side upload validation.
+- File type allowlist.
+- File size limit.
+- Safe file naming.
+- Restricted access.
+- No public Drive sharing.
+- No browser-supplied arbitrary folder paths.
+- No silent photograph replacement.
+- Clear upload failure reporting.
+- Original photograph preservation.
+
+Define and document a practical maximum file size and image count before implementation. Optimize image copies for display without altering or destroying the retained original evidence.
+
+If a photo upload succeeds but the corresponding transaction save fails, or vice versa, provide a reliable recovery or cleanup mechanism with an audit trail.
+
+---
+
+# PART G – DATABASE ARCHITECTURE
+
+## 16. FRESH DATABASE FROM ZERO
+
+Use a dedicated new Google Spreadsheet as the database.
+
+The production database must initially contain:
+
+- Zero historical transactions.
+- Zero dummy records.
+- Zero demonstration records.
+- Zero test records.
+- Zero old operational records.
+
+A fresh database must nevertheless be fully initialized.
+
+Design and document the following structures as required:
+
+1. USER_MASTER
+2. ROLE_MASTER
+3. GATE_MASTER
+4. COMPANY_MASTER
+5. CATEGORY_MASTER
+6. GATE_ENTRY_REGISTER
+7. GATE_EXIT_REGISTER
+8. PERSON_DETAILS
+9. VEHICLE_DETAILS
+10. MATERIAL_DETAILS
+11. EQUIPMENT_DETAILS
+12. PHOTO_METADATA
+13. CORRECTION_HISTORY
+14. AUDIT_LOG
+15. SYSTEM_SETTINGS
+16. SEQUENCE_CONTROL
+17. SCHEMA_VERSION
+18. BACKUP_LOG
+19. ERROR_LOG
+
+Normalize or separate records where appropriate. Do not blindly force everything into one large sheet.
+
+Document:
+
+- Primary identifiers.
+- Relationships.
+- Required fields.
+- Optional fields.
+- Validation rules.
+- Indexing/search strategy.
+- Data retention.
+- Audit requirements.
+- Schema versioning.
+- Backup and restore design.
+
+Google Sheets has practical scale and concurrency limitations. Evaluate expected record volume and concurrent use. If Sheets is unsuitable for the validated scale, present a technical recommendation and obtain owner approval before changing the approved database technology.
+
+## 17. DATABASE INITIALIZATION
+
+Create a repeatable initialization script that:
+
+- Creates required sheets.
+- Creates exact headers.
+- Applies required configuration.
+- Initializes approved master data.
+- Sets schema version.
+- Validates database completeness.
+- Detects missing or unexpected structures.
+- Refuses unsafe initialization against an existing populated database.
+
+Initialization must be idempotent.
+
+Do not create production database resources until separately authorized.
+
+All development tests must use an isolated test database.
+
+---
+
+# PART H – BACKEND AND API
+
+## 18. BACKEND TECHNOLOGY
+
+Use:
+
+- Google Apps Script as the backend engine.
+- Google Sheets as the initially approved database.
+- Google Drive for photographs and documents.
+
+Build modular backend services, for example:
+
+- AuthService
+- UserService
+- GateEntryService
+- GateExitService
+- PersonService
+- VehicleService
+- MaterialService
+- EquipmentService
+- PhotoService
+- SearchService
+- ReportService
+- AuditService
+- MasterDataService
+- DatabaseService
+- BackupService
+- HealthService
+
+Use clear API contracts.
+
+Every API action must define:
+
+- Action name.
+- Required input.
+- Optional input.
+- Authentication requirement.
+- Authorization requirement.
+- Validation rules.
+- Success response.
+- Error response.
+- Audit requirement.
+
+Do not expose arbitrary spreadsheet operations to the frontend.
+
+Do not permit users to pass unrestricted sheet names, ranges, Drive folders or executable instructions.
+
+Implement server-side validation for every write operation.
+
+---
+
+# PART I – GIT AND HOSTING
+
+## 19. PRIVATE GITHUB REPOSITORY
+
+Create a completely new private GitHub repository.
+
+Suggested repository:
+
+balsons-digital-gate-register
+
+Recommended structure:
+
+/frontend
+/backend
+/database
+/config
+/tests
+/docs
+/scripts
+/releases
+/security
+/rollback
+
+Git must contain all source code and development documentation.
+
+Use:
+
+- Main branch for approved stable releases.
+- Development branch for integration.
+- Feature branches for isolated work.
+- Release tags.
+- Commit messages describing changes.
+- Pull-request review.
+- Automated test checks before merging.
+
+Do not commit secrets or production data.
+
+## 20. FRONTEND HOSTING
+
+Use a Git-connected frontend hosting arrangement.
+
+Evaluate GitHub Pages and other Git-integrated hosting options against:
+
+- HTTPS.
+- Authentication flow.
+- Backend integration.
+- Browser restrictions.
+- API security.
+- Environment configuration.
+- Deployment rollback.
+- Build reproducibility.
+
+Do not assume GitHub itself is the application backend.
+
+Select the hosting approach based on a working integration test.
+
+Document the final choice and obtain owner approval before production hosting or deployment.
+
+---
+
+# PART J – SEARCH AND REPORTS
+
+## 21. SEARCH
+
+Provide fast, accurate search across:
+
+- Gate Entry ID.
+- Person name.
+- Company.
+- Contractor.
+- Vehicle registration.
+- Material description.
+- Equipment identification.
+- Date range.
+- Category.
+- Status.
+- Recording user.
+
+Use pagination.
+
+Do not load every historical record into the browser.
+
+## 22. REPORTS
+
+Build:
+
+1. Daily Entry Register.
+2. Daily Exit Register.
+3. Currently Inside Register.
+4. Worker Movement Report.
+5. Visitor Register.
+6. Contractor Movement Report.
+7. Vehicle Movement Report.
+8. Material Inward Report.
+9. Material Outward Report.
+10. Tools/Equipment Movement Report.
+11. Photograph Transaction Report.
+12. User Activity Report.
+13. Correction History Report.
+
+Support:
+
+- Date filters.
+- Category filters.
+- Status filters.
+- Search.
+- Excel export.
+- PDF export.
+
+All reports must derive from real database records.
+
+---
+
+# PART K – SECURITY, AUDIT AND BACKUP
+
+## 23. SECURITY
+
+Test and implement:
+
+- Password hashing.
+- Secure authentication.
+- Server-side role enforcement.
+- Session expiration.
+- Input validation.
+- Output escaping.
+- Injection protection.
+- CSRF protection where applicable.
+- API abuse protection.
+- File upload security.
+- Photograph access restrictions.
+- Duplicate prevention.
+- Concurrency protection.
+- Audit integrity.
+- Error handling.
+- Secure configuration.
+- Secret management.
+
+Do not claim security certification without an actual independent assessment.
+
+## 24. AUDIT HISTORY
+
+Record:
+
+- User login/logout events.
+- Transaction creation.
+- Entry details.
+- Exit details.
+- Photograph upload events.
+- Corrections.
+- Cancellations.
+- Configuration changes.
+- User administration.
+- Failed authorization attempts.
+- Important system errors.
+
+Audit records must not be silently editable by ordinary application users.
+
+## 25. BACKUP AND RESTORE
+
+Design:
+
+- Database backup.
+- Photograph backup.
+- Backup verification.
+- Restore procedure.
+- Recovery documentation.
+- Backup logs.
+- Recovery-point and recovery-time objectives.
+
+Test restoration in an isolated environment.
+
+Do not claim that backups are working without actual restore evidence.
+
+---
+
+# PART L – DEVELOPMENT AND DELIVERY PHASES
+
+## 26. PHASE 1 – PROJECT FOUNDATION
+
+Deliver:
+
+- New private repository.
+- Project directory structure.
+- Technical architecture.
+- Development environment.
+- Dependency inventory.
+- Security baseline.
+- Development/test separation.
+- Project plan.
+- Risk register.
+
+No production resource creation.
+
+## 27. PHASE 2 – DATABASE AND BACKEND
+
+Deliver:
+
+- Database schema.
+- Initialization scripts.
+- Backend services.
+- API catalogue.
+- Authentication.
+- Role authorization.
+- Entry/exit engine.
+- Unique ID generation.
+- Audit logging.
+- Photograph integration foundation.
+- Unit tests.
+
+## 28. PHASE 3 – FRONTEND
+
+Deliver:
+
+- Login.
+- Dashboard.
+- Six category-specific entry forms.
+- Gate Exit.
+- Currently Inside Register.
+- Search.
+- Photograph interface.
+- Reports.
+- User administration.
+- Master settings.
+- Audit interface.
+- Responsive mobile and desktop layout.
+
+## 29. PHASE 4 – COMPLETE INTEGRATION
+
+Integrate and validate:
+
+- Frontend and backend.
+- Database.
+- Drive photographs.
+- Authentication.
+- Role access.
+- Search.
+- Reports.
+- Audit history.
+- Error handling.
+- Network recovery.
+- Git-based hosting configuration.
+
+No disconnected screens or simulated save operations.
+
+## 30. PHASE 5 – QUALITY ASSURANCE AND SECURITY
+
+Run comprehensive tests.
+
+Minimum coverage:
+
+- All six categories.
+- Entry and exit operations.
+- Photograph upload and retrieval.
+- Duplicate prevention.
+- Concurrent transactions.
+- Role restrictions.
+- Authentication.
+- Session expiry.
+- Invalid data.
+- Invalid files.
+- Database errors.
+- Drive errors.
+- Network failures.
+- Report accuracy.
+- Audit correctness.
+- Backup and restore.
+- Mobile responsiveness.
+- Browser compatibility.
+- Performance.
+- Data consistency.
+
+Every test must have an actual result.
+
+## 31. PHASE 6 – FINAL AUDIT AND PRODUCTION-READY HANDOVER
+
+Deliver:
+
+- Complete source code.
+- Repository and release references.
+- Database initialization package.
+- Backend deployment package.
+- Frontend hosting package.
+- Configuration documentation.
+- User manual.
+- Administrator manual.
+- API documentation.
+- Database dictionary.
+- Security report.
+- Test report.
+- Defect register.
+- Backup/restore guide.
+- Rollback package.
+- Final acceptance checklist.
+
+The application must be independently reproducible from its documented source and initialization package.
+
+---
+
+# PART M – ACCEPTANCE CRITERIA
+
+## 32. FUNCTIONAL ACCEPTANCE
+
+The system is not complete unless:
+
+- All six categories work.
+- Entry recording works.
+- Exit recording works.
+- Unique IDs work.
+- Photographs upload successfully.
+- Photographs can be retrieved.
+- Records can be searched.
+- Currently-inside register is accurate.
+- Reports match database records.
+- All three roles are enforced.
+- Corrections are audited.
+- Duplicate operations are prevented.
+- Errors are reported accurately.
+
+## 33. TECHNICAL ACCEPTANCE
+
+The system must have:
+
+- Reproducible builds.
+- Clean source control.
+- Documented APIs.
+- Versioned database schema.
+- Automated tests.
+- Security checks.
+- Backup and restore evidence.
+- No unresolved critical defects.
+- No unresolved high-risk data-integrity defects.
+- Complete technical documentation.
+
+Do not conceal outstanding issues.
+
+## 34. FINAL HANDOVER
+
+At final handover, provide:
+
+1. Project completion report.
+2. Git repository details.
+3. Final release commit and tag.
+4. Complete source package.
+5. Database schema and initialization scripts.
+6. Apps Script deployment instructions.
+7. Frontend hosting instructions.
+8. Administrator manual.
+9. Gate Operator manual.
+10. Gate Supervisor manual.
+11. Test evidence.
+12. Security assessment.
+13. Backup and recovery instructions.
+14. Known limitations.
+15. Rollback instructions.
+16. Production readiness recommendation.
+
+---
+
+# PART N – STRICT OWNER CONTROL
+
+## 35. NON-NEGOTIABLE GOVERNANCE
+
+The developer is authorized to perform greenfield development and isolated testing within this project mandate.
+
+However:
+
+- Do not modify the old Gate Entry Portal.
+- Do not modify other BALSONS portals.
+- Do not connect to old production databases.
+- Do not migrate historical records.
+- Do not use live employee or client data in tests.
+- Do not create production database resources without separate approval.
+- Do not deploy the production frontend without approval.
+- Do not deploy the production Apps Script backend without approval.
+- Do not activate real user accounts without approval.
+- Do not publish the private repository.
+- Do not expose Drive photographs publicly.
+- Do not incur paid service costs without approval.
+- Do not change the three-role model without approval.
+- Do not introduce features outside this scope without approval.
+- Do not execute the previously identified placeholder document-generation helper.
+- Do not use placeholder safety documents as evidence.
+- Do not claim that an untested feature is complete.
+
+Maintain a strict separation between development, testing, staging and production.
+
+## 36. APPROVAL GATES
+
+The developer may complete the development work through all six phases in isolated environments.
+
+However, each phase must produce a documented completion report.
+
+The owner must approve any material scope change.
+
+Production resource creation and production deployment require separate explicit owner approval.
+
+Passing tests does not equal production authorization.
+
+---
+
+# FINAL EXECUTION INSTRUCTION
+
+Begin with PHASE 1 – PROJECT FOUNDATION.
+
+Create a completely fresh project.
+
+Do not begin by copying the old portal.
+
+Build the architecture and project foundation, then proceed systematically through the six development phases.
+
+Do not skip testing.
+
+Do not fake successful results.
+
+Do not use dummy records in production.
+
+Do not leave nonfunctional buttons, incomplete forms, simulated saves or disconnected modules.
+
+Deliver a complete, working, secure, auditable and maintainable BALSONS Digital Gate Entry & Exit Register.
+
+**FINAL DESIGN PRINCIPLE:**
+
+SIMPLE TO OPERATE.  
+COMPLETE TO RECORD.  
+EASY TO SEARCH.  
+PHOTOGRAPHICALLY DOCUMENTED.  
+SECURE BY DESIGN.  
+AUDITABLE THROUGHOUT.
+
+**BALSONS – Difficult We Do Easily, Impossible Takes Little Time...!**
