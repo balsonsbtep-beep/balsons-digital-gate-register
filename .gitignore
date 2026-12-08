@@ -1,0 +1,8 @@
+dist/
+site.tar.gz
+
+node_modules/
+web/
+assets.generated.json
+.env*
+live-data/

@@ -1,0 +1,6 @@
+# BALSONS JTRWF Gate
+Private hosted gate register for Admin and Gate Supervisor. A central D1 database is the operational register. Sheets exports and Drive evidence are optional. Keep the site owner-only until the owner sets up both passcodes. Only grant viewer access to approved operators. Never publish an uninitialized instance to an open audience.
+
+Open the site online and set separate role passcodes. Add the approved roster through Reports & Audit > Admin Config & Backup. Use one signed-in tab per device. An open tab can record offline movements. Keep the tab open and reconnect to sync. Sign in again if a session expires. Check Offline & Sync for conflicts. Do not clear device storage with pending records. Refresh after another device makes changes or wait for the 30-second foreground refresh. Only use managed devices since browser data includes cached register details.
+
+Use Node 24, npm ci, npm run build, and node test.mjs. The build runs under Bash. Deploy the generated Worker privately with a D1 binding named DB. No local records migrate. The server stores versioned register snapshots in chunks, so large photo histories require monitoring and load testing. Export backups regularly. Google OAuth requires the new site origin on the configured Web client.
